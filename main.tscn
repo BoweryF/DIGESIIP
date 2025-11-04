@@ -1,0 +1,164 @@
+[gd_scene load_steps=5 format=3 uid="uid://4l2qt2jd28be"]
+
+[ext_resource type="Theme" path="res://styles/main_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bebnnh346yt6h" path="res://main.gd" id="2"]
+[ext_resource type="FontFile" path="res://styles/header2_font.tres" id="3"]
+[ext_resource type="FontFile" path="res://styles/header_font.tres" id="4"]
+
+[node name="main" type="TextureRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1")
+expand_mode = 1
+script = ExtResource("2")
+
+[node name="VBoxMain" type="VBoxContainer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="HBoxLanguage" type="HBoxContainer" parent="VBoxMain"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MarginStubLeft" type="Control" parent="VBoxMain/HBoxLanguage"]
+layout_mode = 2
+
+[node name="HBoxRules" type="HBoxContainer" parent="VBoxMain/HBoxLanguage"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Rules" type="Button" parent="VBoxMain/HBoxLanguage/HBoxRules"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+size_flags_vertical = 4
+text = "MENU_RULES"
+
+[node name="Editor" type="Button" parent="VBoxMain/HBoxLanguage/HBoxRules"]
+visible = false
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+size_flags_vertical = 4
+text = "MENU_EDITOR"
+
+[node name="VBoxLanguage" type="VBoxContainer" parent="VBoxMain/HBoxLanguage"]
+layout_mode = 2
+alignment = 1
+
+[node name="OptionLanguage" type="OptionButton" parent="VBoxMain/HBoxLanguage/VBoxLanguage"]
+custom_minimum_size = Vector2(150, 32)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3")
+
+[node name="HBoxVersion" type="HBoxContainer" parent="VBoxMain/HBoxLanguage"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="Label" type="Label" parent="VBoxMain/HBoxLanguage/HBoxVersion"]
+layout_mode = 2
+text = "v. 1.2.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginStubRight" type="Control" parent="VBoxMain/HBoxLanguage"]
+layout_mode = 2
+
+[node name="HBoxHeader" type="HBoxContainer" parent="VBoxMain"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxMain/HBoxHeader"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4")
+text = "GAME_NAME"
+
+[node name="VBoxGreeting" type="VBoxContainer" parent="VBoxMain"]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelName" type="Label" parent="VBoxMain/VBoxGreeting"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="LabelStatsSingle" type="Label" parent="VBoxMain/VBoxGreeting"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="LabelStatsMulti" type="Label" parent="VBoxMain/VBoxGreeting"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxMain"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+alignment = 1
+
+[node name="HBoxMenu" type="HBoxContainer" parent="VBoxMain/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxMain/VBoxContainer/HBoxMenu"]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+alignment = 1
+
+[node name="StartGame" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_START_GAME"
+
+[node name="JoinGame" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_JOIN_GAME"
+
+[node name="Leaderboards" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_LEADERBOARDS"
+
+[node name="Stats" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_STATS"
+
+[node name="Settings" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_SETTINGS"
+
+[node name="Credits" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_CREDITS"
+
+[node name="About" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_ABOUT"
+
+[node name="Quit" type="Button" parent="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "MENU_QUIT"
+
+[connection signal="pressed" from="VBoxMain/HBoxLanguage/HBoxRules/Rules" to="." method="_on_Rules_pressed"]
+[connection signal="pressed" from="VBoxMain/HBoxLanguage/HBoxRules/Editor" to="." method="_on_Editor_pressed"]
+[connection signal="item_selected" from="VBoxMain/HBoxLanguage/VBoxLanguage/OptionLanguage" to="." method="_on_OptionLanguage_item_selected"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/StartGame" to="." method="_on_Game_pressed"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/JoinGame" to="." method="_on_JoinGame_pressed"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/Leaderboards" to="." method="_on_Leaderboards_pressed"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/Stats" to="." method="_on_Stats_pressed"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/Settings" to="." method="_on_Settings_pressed"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/Credits" to="." method="_on_Credits_pressed"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/About" to="." method="_on_About_pressed"]
+[connection signal="pressed" from="VBoxMain/VBoxContainer/HBoxMenu/VBoxContainer/Quit" to="." method="_on_Quit_pressed"]
